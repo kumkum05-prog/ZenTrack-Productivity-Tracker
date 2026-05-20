@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZenTrack</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       HEADER
+  ════════════════════════════════════════ -->
+  <header class="header">
+    <div class="brand">
+      <!-- SVG clock icon — inlined so it works without any external assets -->
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">ZenTrack</span>
+    </div>
+    <div class="header-right">
+      <span id="status-badge" class="badge badge-live">● Live</span>
+      <button id="btn-expand" class="icon-btn" title="Open full dashboard" aria-label="Expand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════
+       NOW TRACKING BANNER
+  ════════════════════════════════════════ -->
+  <div id="now-tracking" class="now-tracking">
+    <span class="now-dot" aria-hidden="true"></span>
+    <div class="now-info">
+      <span class="now-label">Tracking</span>
+      <span id="now-domain" class="now-domain">—</span>
+    </div>
+    <span id="live-timer" class="live-timer">0s</span>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       STAT CARDS
+  ════════════════════════════════════════ -->
+  <section class="stats-grid" aria-label="Summary statistics">
+    <div class="stat-card">
+      <span class="stat-label">Screen Time</span>
+      <span id="stat-total" class="stat-value">—</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Sites</span>
+      <span id="stat-sites" class="stat-value">—</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Avg / Site</span>
+      <span id="stat-avg" class="stat-value">—</span>
+    </div>
+    <div class="stat-card stat-card--wide">
+      <span class="stat-label">Top Site Today</span>
+      <span id="stat-top" class="stat-value stat-value--domain">—</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SITE LIST
+  ════════════════════════════════════════ -->
+  <section class="list-section">
+    <div class="list-header">
+      <h2 class="list-title">Top Sites — Today</h2>
+    </div>
+    <div id="site-list" class="site-list" role="list">
+      <!-- Rows injected by popup.js -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+  <footer class="footer">
+    <span id="footer-date" class="footer-date"></span>
+    <button id="btn-clear" class="text-btn text-btn--danger" aria-label="Clear tracking data">
+      Clear data
+    </button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

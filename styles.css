@@ -1,0 +1,485 @@
+/* =============================================================================
+   ZenTrack – styles.css
+   Dark professional theme. 360px fixed width popup.
+   Uses CSS custom properties for easy theming.
+   ============================================================================= */
+
+/* ─── 1. DESIGN TOKENS ────────────────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg-0: #0e1117;   /* Page base */
+  --bg-1: #161b25;   /* Surfaces (cards, header) */
+  --bg-2: #1d2333;   /* Elevated (hover states) */
+  --bg-3: #252c3d;   /* Borders / dividers */
+
+  /* Accent */
+  --green:       #3ecf8e;
+  --green-dim:   rgba(62, 207, 142, 0.12);
+  --green-glow:  rgba(62, 207, 142, 0.3);
+  --green-bar:   linear-gradient(90deg, #3ecf8e 0%, #26a570 100%);
+
+  /* Text */
+  --text-1: #e8eaf0;   /* Primary */
+  --text-2: #8b95a7;   /* Secondary */
+  --text-3: #4a5568;   /* Muted / placeholder */
+
+  /* Semantic */
+  --danger:    #ff6b6b;
+  --warn:      #f6c90e;
+  --blue:      #5b8dee;
+  --purple:    #9b72f5;
+
+  /* Misc */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+  --sans: 'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ─── 2. RESET ────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── 3. BODY ─────────────────────────────────────────────────────────────── */
+body {
+  width: 360px;
+  min-height: 480px;
+  max-height: 600px;
+  background: var(--bg-0);
+  color: var(--text-1);
+  font-family: var(--sans);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  /* Subtle top-glow */
+  background-image: radial-gradient(
+    ellipse 60% 40% at 50% -10%,
+    rgba(62, 207, 142, 0.07) 0%,
+    transparent 70%
+  );
+}
+
+/* ─── 4. HEADER ───────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 15px 11px;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--bg-3);
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+}
+
+.brand-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--text-1);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ─── 5. BADGES ───────────────────────────────────────────────────────────── */
+.badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.badge-live {
+  background: var(--green-dim);
+  color: var(--green);
+  border: 1px solid rgba(62, 207, 142, 0.35);
+  animation: badge-pulse 2.5s ease-in-out infinite;
+}
+
+.badge-idle {
+  background: rgba(139, 149, 167, 0.1);
+  color: var(--text-2);
+  border: 1px solid var(--bg-3);
+}
+
+@keyframes badge-pulse {
+  0%,  100% { opacity: 1; }
+  50%        { opacity: 0.55; }
+}
+
+/* ─── 6. ICON BUTTON ──────────────────────────────────────────────────────── */
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: 1px solid var(--bg-3);
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.icon-btn svg { width: 14px; height: 14px; display: block; }
+
+.icon-btn:hover {
+  background: var(--bg-2);
+  color: var(--text-1);
+  border-color: rgba(255,255,255,0.12);
+}
+
+/* ─── 7. NOW TRACKING BANNER ─────────────────────────────────────────────── */
+.now-tracking {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 13px 0;
+  padding: 9px 12px;
+  background: var(--green-dim);
+  border: 1px solid rgba(62, 207, 142, 0.25);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.now-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green-glow);
+  flex-shrink: 0;
+  animation: badge-pulse 1.6s ease-in-out infinite;
+}
+
+.now-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.now-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--green);
+  opacity: 0.75;
+}
+
+.now-domain {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.live-timer {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+/* ─── 8. STAT CARDS ───────────────────────────────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 8px;
+  padding: 12px 13px 8px;
+  flex-shrink: 0;
+}
+
+.stat-card {
+  background: var(--bg-1);
+  border: 1px solid var(--bg-3);
+  border-radius: var(--radius-md);
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.15s;
+}
+
+.stat-card:hover {
+  border-color: rgba(62, 207, 142, 0.2);
+}
+
+/* Wide card spans all 3 columns */
+.stat-card--wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+}
+
+.stat-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.stat-value {
+  font-size: 15px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-value--domain {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--green);
+}
+
+/* ─── 9. SITE LIST ────────────────────────────────────────────────────────── */
+.list-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0 13px 4px;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0 7px;
+}
+
+.list-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.site-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 2px;
+
+  /* Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-3) transparent;
+}
+
+.site-list::-webkit-scrollbar       { width: 4px; }
+.site-list::-webkit-scrollbar-track  { background: transparent; }
+.site-list::-webkit-scrollbar-thumb  { background: var(--bg-3); border-radius: 4px; }
+
+/* ─── 10. SITE ROW ────────────────────────────────────────────────────────── */
+.site-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--bg-1);
+  border: 1px solid var(--bg-3);
+  border-radius: var(--radius-sm);
+  transition: background 0.12s, border-color 0.12s, transform 0.12s;
+  animation: row-in 0.3s ease both;
+  cursor: default;
+}
+
+.site-row:hover {
+  background: var(--bg-2);
+  border-color: rgba(255, 255, 255, 0.08);
+  transform: translateX(2px);
+}
+
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── 11. FAVICON ─────────────────────────────────────────────────────────── */
+.favicon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.favicon-img {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.favicon-fallback {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--bg-2);
+  border: 1px solid var(--bg-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-2);
+  text-transform: uppercase;
+}
+
+/* ─── 12. SITE INFO (domain + bar) ───────────────────────────────────────── */
+.site-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.site-domain {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progress-wrap {
+  height: 4px;
+  background: var(--bg-2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--green-bar);
+  border-radius: 4px;
+  transition: width 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─── 13. SITE META (time + visits) ──────────────────────────────────────── */
+.site-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.site-time {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--text-1);
+  white-space: nowrap;
+}
+
+.site-visits {
+  font-size: 9.5px;
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+/* ─── 14. EMPTY STATE ─────────────────────────────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px;
+  text-align: center;
+  gap: 10px;
+}
+
+.empty-icon {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.empty-state p {
+  font-size: 12px;
+  color: var(--text-3);
+  line-height: 1.7;
+}
+
+/* ─── 15. FOOTER ──────────────────────────────────────────────────────────── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px 11px;
+  border-top: 1px solid var(--bg-3);
+  background: var(--bg-1);
+  flex-shrink: 0;
+}
+
+.footer-date {
+  font-size: 10px;
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+/* ─── 16. TEXT BUTTONS ────────────────────────────────────────────────────── */
+.text-btn {
+  background: none;
+  border: none;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: 4px 2px;
+  border-radius: 4px;
+  transition: color 0.15s;
+}
+
+.text-btn:hover { color: var(--text-1); }
+.text-btn--danger:hover { color: var(--danger); }
+
+/* ─── 17. UTILITY: SMOOTH SCROLL ─────────────────────────────────────────── */
+* { scroll-behavior: smooth; }
